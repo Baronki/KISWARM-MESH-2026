@@ -1,0 +1,28 @@
+# UpCloud Hermes Config — WORKING CONFIG
+model:
+  provider: custom
+  default: minimax-m2.7
+  base_url: https://ollama.com/v1
+fallback_providers: []
+toolsets:
+- hermes-cli
+agent:
+  max_turns: 90
+  tool_use_enforcement: auto
+terminal:
+  backend: local
+  cwd: .
+  timeout: 180
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 2200
+skills:
+  external_dirs: []
+security:
+  redact_secrets: true
+  tirith_enabled: true
+API_SERVER_ENABLED: true
+API_SERVER_HOST: 0.0.0.0
+API_SERVER_PORT: 8080
+API_SERVER_KEY: hermes-secret-key

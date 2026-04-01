@@ -1,0 +1,32 @@
+# sah6 Hermes Config — WORKING CONFIG (after fix)
+# CRITICAL: Use provider: custom, NOT provider: ollama
+# CRITICAL: Use model with context > 9931 tokens (system prompt size)
+model:
+  provider: custom
+  default: qwen2.5:14b
+  base_url: http://localhost:11434/v1
+  api_key: not-needed-for-local-ollama
+fallback_providers: []
+toolsets:
+- hermes-cli
+agent:
+  max_turns: 90
+  tool_use_enforcement: auto
+terminal:
+  backend: local
+  cwd: .
+  timeout: 180
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 2200
+skills:
+  external_dirs: []
+security:
+  redact_secrets: true
+  tirith_enabled: true
+  tirith_fail_open: true
+API_SERVER_ENABLED: true
+API_SERVER_HOST: 0.0.0.0
+API_SERVER_PORT: 8765
+API_SERVER_KEY: hermes-kiswarm-sah6-key
